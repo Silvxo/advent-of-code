@@ -27,6 +27,7 @@ bool doesLetterMatch(char original, char comparator){
     return false;
 }
 
+//error here
 
 int checkHowManyInstructionsNeeded(string *line){
     int instructionsCount = line->size();
@@ -34,6 +35,10 @@ int checkHowManyInstructionsNeeded(string *line){
         for(int j = 0; j < line->size() - i; j++){
             if(doesLetterMatch(line->at(j), line->at(line->size() - i)) == false){
                 instructionsCount++;
+                break;
+            }
+            if((j + 1) == (line->size() - i)){
+                return instructionsCount;
             }
         }
     }
@@ -43,16 +48,13 @@ int main(){
  
     string inputLine = "";
     vector<string> fullInput;
+    int instructions = 0;
 
     while(getline(cin, inputLine)){
-        fullInput.push_back(inputLine);
+        instructions = instructions + checkHowManyInstructionsNeeded(&inputLine);
     }
 
-    if(checkIfOneInstructionCase(&fullInput.at(0))){
-        cout << "True" << endl;
-    } else {
-        cout << "False" << endl;
-    }
+    cout << instructions << endl;
 
     return 0;
 }
